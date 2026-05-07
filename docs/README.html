@@ -1,0 +1,59 @@
+<!-- # Ration Distribution System (PHP + MySQL on XAMPP)
+
+Simple admin-only Ration Distribution System with beneficiary management, stock,
+distribution, fraud detection, and reports.
+
+## Tech
+- HTML5, CSS3, JavaScript (form validation)
+- PHP 7.4+ / 8.x
+- MySQL / MariaDB (bundled with XAMPP)
+
+## Setup with XAMPP
+
+1. **Install XAMPP** (https://www.apachefriends.org). Start **Apache** and **MySQL** from the XAMPP control panel.
+2. **Copy project**: place this folder inside XAMPP's htdocs:
+   - Windows: `C:\xampp\htdocs\ration-distribution-system\`
+   - macOS:   `/Applications/XAMPP/htdocs/ration-distribution-system/`
+   - Linux:   `/opt/lampp/htdocs/ration-distribution-system/`
+3. **Create the database**:
+   - Open `http://localhost/phpmyadmin`
+   - Click **Import**, choose `sql/schema.sql`, click **Go**.
+   - This creates database `ration_db` with tables and seed data.
+4. **(If needed) update DB credentials** in `includes/db.php`. XAMPP defaults work as-is:
+   ```php
+   $DB_HOST='localhost'; $DB_USER='root'; $DB_PASS=''; $DB_NAME='ration_db';
+   ```
+5. **Open the app**: `http://localhost/ration-distribution-system/`
+6. **Login**:
+   - Username: `admin`
+   - Password: `admin123`
+
+## Folder Structure
+```
+/css         style.css
+/js          validation.js
+/includes    db.php, auth.php, header.php, footer.php
+/pages       login, dashboard, beneficiaries, stock, distribute, reports, logout
+/sql         schema.sql
+/docs        README.md
+index.php    redirects to login
+```
+
+## Features
+- Session-based admin login
+- Dashboard summary (beneficiaries, stock, transactions)
+- Beneficiary CRUD with duplicate Aadhaar / Ration Card prevention (unique constraints + PHP check)
+- Stock CRUD
+- Distribution with auto stock reduction (atomic transaction)
+- **Fraud detection**: unique constraint blocks duplicate claims of the same item in the same month
+- Reports (beneficiaries, stock, transactions) with print/PDF (browser Print → Save as PDF)
+- Client-side (JS) + server-side (PHP) validation
+- Responsive sidebar layout
+
+## Notes
+- Default password hash in `schema.sql` is for `admin123`. To reset, run in phpMyAdmin:
+  ```sql
+  UPDATE admin_users SET password = '$2y$10$E9Q7vQz3kPq8jVfYQ5B6euJj8lF7vJZoqv0kP8xL3qg9YqL8r2h0K' WHERE username='admin';
+  ```
+  (Or use any PHP `password_hash('yourpass', PASSWORD_BCRYPT)`.)
+- Report export uses the browser's native Print → Save as PDF (no external library required). -->
